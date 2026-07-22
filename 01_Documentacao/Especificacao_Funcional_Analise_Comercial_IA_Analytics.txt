@@ -1,0 +1,88 @@
+Especificação Funcional - IA Analytics
+
+Módulo
+
+Análises Gerenciais
+
+Funcionalidade
+
+Análise Comercial
+
+Objetivo
+
+Disponibilizar ao assistente uma visão consolidada do desempenho comercial de um período, permitindo identificar quais produtos, regiões e canais contribuíram para os resultados das vendas.
+
+Problema de Negócio
+
+Os gestores comerciais normalmente precisam consultar diversas informações separadamente para entender o desempenho das vendas.
+
+A Análise Comercial reunirá esses indicadores em uma única consulta estruturada, permitindo uma visão mais completa do comportamento comercial do período.
+
+Público-alvo
+
+- Diretor Comercial
+- Gerente Comercial
+- Gerente de Vendas
+- Coordenador Comercial
+- Analista Comercial
+- Analista de Dados
+- Analista de CRM
+
+Indicadores Utilizados
+
+- Top Categorias
+- Top Estados
+- Top Cidades dos Vendedores
+
+Reutilização
+
+A funcionalidade não executa SQL diretamente. Ela reutiliza funções
+Python previamente homologadas, atuando como um orquestrador dos
+indicadores.
+
+Perguntas que Deve Responder
+
+- Faça uma análise comercial de março de 2018.
+- Como foi o desempenho comercial do período?
+- Quais regiões venderam mais?
+- Quais categorias lideraram as vendas?
+- Como foi o comportamento comercial do mês?
+- Quais foram os destaques comerciais?
+
+Perguntas que Não Deve Responder
+
+- Faturamento
+- Ticket médio
+- Nota média
+- Comparações entre períodos
+- Formas de pagamento (se decidirmos deixá-las de fora)
+- Comentários dos clientes
+
+Estrutura de Retorno
+
+A função deverá retornar:
+
+Período analisado
+Top Categorias
+Top Estados
+Top Cidades dos Vendedores
+
+Esses dados serão utilizados como contexto para que a IA elabore a análise gerencial.
+
+Papel da IA
+
+A função Python organiza os indicadores estruturados. A interpretação dos dados,
+elaboração de insights e construção da resposta em linguagem natural
+ficam sob responsabilidade da IA.
+
+Critérios de Homologação
+
+-   Reutilizar apenas funções existentes.
+-   Não duplicar SQL.
+-   Retornar corretamente os três indicadores financeiros.
+-   Possuir Tool específica.
+-   Construir corretamente o contexto.
+-   Responder diferentes formas de perguntas sobre desempenho
+    financeiro.
+
+

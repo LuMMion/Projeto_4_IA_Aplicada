@@ -1,0 +1,88 @@
+Especificação Funcional - IA Analytics
+
+Módulo
+
+Análises Gerenciais
+
+Funcionalidade
+
+Análise Financeira
+
+Objetivo
+
+Disponibilizar ao assistente uma visão consolidada dos principais
+indicadores financeiros de um período, permitindo que a IA produza uma
+análise gerencial em linguagem natural.
+
+Problema de Negócio
+
+Os gestores normalmente consultam faturamento, quantidade de pedidos e
+ticket médio separadamente. Esta funcionalidade reúne esses indicadores
+em uma única consulta estruturada para apoiar a tomada de decisão.
+
+Público-alvo
+
+-   Diretor Comercial
+-   Gerente Comercial
+-   Gerente Financeiro
+-   Analista de Dados
+-   Analista de CRM
+
+Indicadores Utilizados
+
+-   Faturamento (obter_faturamento_mes)
+-   Quantidade de Pedidos (obter_quantidade_pedidos_mes)
+-   Ticket Médio (obter_ticket_medio_mes)
+
+Reutilização
+
+A funcionalidade não executa SQL diretamente. Ela reutiliza funções
+Python previamente homologadas, atuando como um orquestrador dos
+indicadores.
+
+Perguntas que Deve Responder
+
+-   Como foi o desempenho financeiro de março de 2018?
+-   Faça uma análise financeira do período.
+-   Como foram as vendas em março?
+-   Quais são os principais indicadores financeiros?
+-   Faça um resumo financeiro.
+-   Como está o desempenho financeiro do mês?
+
+Perguntas que Não Deve Responder
+
+-   Qual categoria vendeu mais?
+-   Qual estado teve maior faturamento?
+-   Qual foi a nota média?
+-   Comparações entre períodos.
+-   Formas de pagamento.
+
+Estrutura de Retorno
+
+A função deverá retornar: - Período analisado - Faturamento - Quantidade
+de pedidos - Ticket médio
+
+Esses dados serão utilizados como contexto para que a IA elabore a
+análise gerencial.
+
+Papel da IA
+
+A função Python organiza os indicadores. A interpretação dos dados,
+elaboração de insights e construção da resposta em linguagem natural
+ficam sob responsabilidade da IA.
+
+Critérios de Homologação
+
+-   Reutilizar apenas funções existentes.
+-   Não duplicar SQL.
+-   Retornar corretamente os três indicadores financeiros.
+-   Possuir Tool específica.
+-   Construir corretamente o contexto.
+-   Responder diferentes formas de perguntas sobre desempenho
+    financeiro.
+
+Observação
+
+Esta é a primeira especificação funcional do IA Analytics e servirá como
+modelo para as próximas capacidades analíticas (Comercial, Satisfação,
+Logística etc.).

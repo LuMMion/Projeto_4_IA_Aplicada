@@ -1,0 +1,110 @@
+Sprint 4.1 — Wireframe do IA Analytics (MVP)
+
+Minha proposta é que a primeira versão tenha uma aparência parecida com esta:
+
+┌──────────────────────────────────────────────────────────────┐
+│                                                              │
+│                     🤖 IA Analytics                          │
+│          Pergunte em linguagem natural.                      │
+│              Decida com inteligência.                        │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│ Faça sua pergunta                                            │
+│ ┌──────────────────────────────────────────────────────────┐ │
+│ │ Ex.: Qual foi o faturamento de março de 2018?            │ │
+│ └──────────────────────────────────────────────────────────┘ │
+│                                                              │
+│                  [ 🔍 Perguntar ]                            │
+│                                                              │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│ Resposta                                                     │
+│                                                              │
+│ ┌──────────────────────────────────────────────────────────┐ │
+│ │                                                          │ │
+│ │ A resposta da IA aparecerá aqui...                       │ │
+│ │                                                          │ │
+│ └──────────────────────────────────────────────────────────┘ │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+Filosofia da interface
+
+Perceba que não existe menu lateral, não existe barra de navegação e não existem dezenas de botões.
+
+Isso é intencional.
+
+O protagonista é a conversa entre o usuário e a IA.
+
+Tudo o que não ajuda essa conversa pode esperar para versões futuras.
+
+Componentes do Streamlit
+
+Quando transformarmos esse desenho em código, usaremos algo próximo disso:
+
+Componente	Função
+st.title()	Exibir o nome do produto
+st.caption()	Mostrar o slogan
+st.text_area()	Receber perguntas maiores e mais naturais
+st.button()	Enviar a pergunta
+st.spinner()	Indicar que a IA está processando
+st.success() ou st.markdown()	Exibir a resposta
+
+Repare que, para o MVP, não precisamos de muitos recursos do Streamlit. A simplicidade joga a nosso favor.
+
+Fluxo interno da aplicação
+
+Mesmo com uma tela simples, o processamento tem várias etapas:
+
+Usuário digita a pergunta
+           │
+           ▼
+Clique em "Perguntar"
+           │
+           ▼
+Validação da pergunta
+           │
+           ▼
+Envio para a Responses API
+           │
+           ▼
+Function Calling
+           │
+           ▼
+Consulta ao SQL Server
+           │
+           ▼
+Construção do contexto
+           │
+           ▼
+Resposta da IA
+           │
+           ▼
+Exibição na interface
+
+Isso mostra uma ideia importante: a interface é apenas a porta de entrada para toda a arquitetura que você construiu.
+
+Um detalhe que faz diferença
+
+Na primeira versão, eu faria o botão ficar desabilitado quando o campo estiver vazio.
+
+Por quê?
+
+Porque isso evita chamadas desnecessárias à API e melhora a experiência do usuário. É um detalhe simples, mas demonstra cuidado com o produto.
+
+E uma pequena evolução para a versão 2
+
+Embora não seja prioridade agora, já podemos imaginar algo assim:
+
+┌───────────────┬──────────────────────────────────────────────┐
+│ Histórico     │                                              │
+│────────────── │                IA Analytics                  │
+│ • Pergunta 1  │                                              │
+│ • Pergunta 2  │ Campo de pergunta                            │
+│ • Pergunta 3  │                                              │
+│               │ Resposta da IA                               │
+│               │                                              │
+└───────────────┴──────────────────────────────────────────────┘
+
+Ter esse caminho em mente ajuda a tomar decisões que não limitem a evolução do sistema.
+

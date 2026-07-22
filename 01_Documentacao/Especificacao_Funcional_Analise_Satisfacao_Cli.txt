@@ -1,0 +1,84 @@
+Especificação Funcional - IA Analytics
+
+Módulo
+
+Análises Gerenciais
+
+Funcionalidade
+
+Análise Satisfação do Cliente
+
+Objetivo
+
+Disponibilizar ao assistente uma visão consolidada da satisfação dos clientes em determinado período, permitindo identificar o nível de satisfação e possíveis oportunidades de melhoria na experiência do consumidor.
+
+Problema de Negócio
+
+Os gestores precisam acompanhar continuamente a percepção dos clientes sobre os produtos e serviços.
+Uma boa performance comercial não garante uma boa experiência.
+Esta capacidade analítica permitirá responder rapidamente como os clientes avaliaram suas compras.
+
+
+Público-alvo
+
+- Diretor de Operações
+- Gerente de Customer Experience
+- Gerente Comercial
+- Gerente de Atendimento
+- Analista de CRM
+- Analista de Dados
+- Indicadores Utilizados
+
+Indicadores Utilizados
+
+- Nota média
+- Quantidade de avaliações (se já existir uma função para isso)
+
+Reutilização
+
+A funcionalidade não executa SQL diretamente. Ela reutiliza funções
+Python previamente homologadas, atuando como um orquestrador dos
+indicadores.
+
+Perguntas que Deve Responder
+
+- Faça uma análise da satisfação dos clientes.
+- Como foi a satisfação dos clientes em março de 2018?
+- Como os clientes avaliaram suas compras?
+- Qual foi o nível de satisfação dos clientes?
+- Como foi a experiência dos clientes?
+
+Perguntas que Não Deve Responder
+
+- Faturamento
+- Ticket médio
+- Categorias
+- Estados
+- Comparações entre períodos
+- Formas de pagamento
+
+Estrutura de Retorno
+
+A função deverá retornar:
+
+Período analisado
+Nota média
+Quantidade de avaliações (caso disponível)
+
+Esses dados serão utilizados como contexto para que a IA elabore a análise gerencial.
+
+Papel da IA
+
+A função Python organiza os indicadores estruturados. A interpretação dos dados,
+elaboração de insights e construção da resposta em linguagem natural
+ficam sob responsabilidade da IA.
+
+Critérios de Homologação
+
+- Reutilizar funções existentes.
+- Não executar SQL diretamente.
+- Construir contexto.
+- Criar Tool.
+- Validar Function Calling.
+- Homologar.
+

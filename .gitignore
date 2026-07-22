@@ -1,0 +1,18 @@
+# Variáveis de ambiente
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Arquivos de teste
+teste_*.py
+
+# Arquivos antigos
+Arquivos Antigos/

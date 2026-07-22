@@ -1,0 +1,20 @@
+def inicializar_contexto(pergunta):
+    return {
+        "pergunta": pergunta,
+        "faturamento": None,
+        "quantidade_pedidos": None,
+        "ticket_medio": None,
+        "comparacao": None,
+        "top_categorias": None,
+        "top_estados": None,
+        "top_cidades_vendedores": None,
+        "top_pagamentos": None,
+        "nota_media": None,
+        "resumo": None,
+        "comparacao_pedido": None,
+        "comparacao_ticket": None,
+        "comparacao_nota": None,
+        "analise_financeira": None,
+        "analise_comercial": None,
+        "analise_satisfacao": None
+    }

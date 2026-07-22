@@ -1,0 +1,176 @@
+Arquitetura do Front-end
+
+Esse documento responde a uma pergunta simples:
+
+"Como o código do front-end será organizado?"
+
+A arquitetura mostra os arquivos.
+
+Objetivo
+
+Definir a estrutura técnica da aplicação front-end, garantindo organização, escalabilidade, reutilização de componentes e facilidade de manutenção.
+
+Tecnologias
+
+Tecnologia	Finalidade
+Python		Linguagem principal
+Streamlit	Interface Web
+OpenAI SDK	Comunicação com a IA
+SQL Server	Base de dados
+dotenv		Variáveis de ambiente
+
+Estrutura inicial
+
+Eu começaria assim:
+
+IA_Analytics/
+
+│
+├── app.py
+│
+├── main.py
+│
+├── funcoes_sql.py
+│
+├── config.py
+│
+├── requirements.txt
+│
+├── .env
+│
+├── assets/
+│     logo.png
+│
+└── docs/
+      ENG-001
+      ENG-002
+      ENG-003
+      ENG-004
+      ENG-005
+
+Observe uma coisa.
+
+Nós não vamos mexer na arquitetura do back-end.
+
+Ela continua exatamente igual.
+
+Vamos apenas acrescentar uma camada.
+
+Arquitetura em Camadas
+┌──────────────────────────┐
+│      Interface           │
+│      Streamlit           │
+└────────────┬─────────────┘
+             │
+             ▼
+┌──────────────────────────┐
+│     OpenAI Responses     │
+└────────────┬─────────────┘
+             │
+             ▼
+┌──────────────────────────┐
+│   Capacidades Analíticas │
+└────────────┬─────────────┘
+             │
+             ▼
+┌──────────────────────────┐
+│     Consultas SQL        │
+└────────────┬─────────────┘
+             │
+             ▼
+┌──────────────────────────┐
+│      SQL Server DW       │
+└──────────────────────────┘
+
+Esse diagrama mostra uma decisão importante: o Streamlit não conversa diretamente com o banco de dados. Ele apenas aciona a lógica já existente.
+
+Responsabilidades dos Arquivos
+app.py
+
+Será responsável apenas pela interface.
+
+Funções:
+
+montar a tela;
+capturar a pergunta do usuário;
+exibir a resposta;
+mostrar mensagens de carregamento e erro.
+
+Nenhuma regra de negócio deve ficar aqui.
+
+main.py
+
+Será responsável por:
+
+enviar a pergunta para a Responses API;
+receber as chamadas de funções;
+construir o contexto;
+devolver a resposta final.
+
+Ele continua sendo o "cérebro" da aplicação.
+
+funcoes_sql.py
+
+Permanece responsável pelas consultas ao Data Warehouse.
+
+Nenhuma alteração estrutural é necessária.
+
+config.py
+
+Centralizará configurações como:
+
+chave da API;
+conexão com o banco;
+constantes da aplicação.
+
+Isso evita valores espalhados pelo código.
+
+Fluxo da Aplicação
+Usuário
+
+↓
+
+app.py
+
+↓
+
+main.py
+
+↓
+
+OpenAI
+
+↓
+
+Function Calling
+
+↓
+
+funcoes_sql.py
+
+↓
+
+SQL Server
+
+↓
+
+Resposta
+
+↓
+
+app.py
+
+↓
+
+Tela
+
+Esse fluxo reforça a separação de responsabilidades: cada camada faz apenas o que lhe compete.
+
+Princípios Arquiteturais
+
+Vamos manter os mesmos princípios que já adotamos no Projeto 4:
+
+Separação de responsabilidades: interface, lógica e acesso a dados em camadas distintas.
+Reutilização: aproveitar o código homologado, evitando duplicações.
+Baixo acoplamento: mudanças na interface não devem exigir alterações nas consultas SQL.
+Escalabilidade: novas capacidades analíticas devem ser adicionadas sem reestruturar a aplicação.
